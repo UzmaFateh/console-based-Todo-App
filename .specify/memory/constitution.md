@@ -1,55 +1,68 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- Sync Impact Report:
+  - Version change: 1.0.0 (new)
+  - All principles defined based on user requirements
+  - Added sections: Code Quality, Development Workflow
+  - Templates: plan-template.md (✅ aligned), spec-template.md (✅ aligned), tasks-template.md (✅ aligned)
+-->
+
+# TodoApp Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Type Safety First
+All data models MUST use Python dataclasses with explicit type hints. No implicit types, no `Any`. The Task model defines: `id: int`, `title: str`, `description: str`, `completed: bool`. Type checking enforced via static analysis tools.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Zero External Dependencies
+The core application depends only on the Python 3.13+ standard library. Third-party packages are prohibited unless explicitly approved and documented in pyproject.toml with justification.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Single Responsibility
+Every class has exactly one reason to change. Task model only holds data. TodoList class only manages task operations. Console interface only handles user I/O. No god classes, no mixed concerns.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. No Global State
+All state MUST be explicitly passed or instantiated. No module-level variables holding mutable state. Dependency injection preferred for testability.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Clean Code Standards
+Meaningful names that reveal intent. Methods limited to 20 lines where practical. Functions limited to 5 arguments. SRP violations require documented exception.
 
-### [PRINCIPLE_6_NAME]
+## Code Quality Standards
 
+### Architecture Layers
+- **Models**: Pure data containers, no business logic
+- **Services**: TodoList class manages in-memory task operations
+- **Interface**: main.py contains REPL loop and I/O handling
 
-[PRINCIPLE__DESCRIPTION]
+### Naming Conventions
+- Classes: PascalCase (e.g., TodoList, Task)
+- Functions/variables: snake_case (e.g., add_task, task_list)
+- Constants: UPPER_SNAKE_CASE
+- Acronyms: Capitalized consistently (e.g., `id`, not `Id`)
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### Testing Discipline
+- Unit tests for TodoList operations
+- Integration tests for REPL loop
+- Coverage target: 100% for service layer
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+## Development Workflow
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### Spec-Driven Development
+All features MUST originate from specifications in `specs/<feature>/spec.md`. No implementation without documented requirements. Code generation follows: spec → plan → tasks → implementation.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Code Generation
+All application code MUST be generated from artifacts. Manual coding outside spec artifacts is prohibited. Templates in `.specify/templates/` guide generation.
+
+### UV Package Management
+- pyproject.toml defines project metadata and dependencies
+- uv.lock pins exact dependency versions
+- Scripts use uv for reproducible environments
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+The constitution supersedes all other development practices. Amendments require:
+1. Documentation of proposed change
+2. Review and approval
+3. Migration plan for existing artifacts
+4. Constitution version increment (MAJOR for breaking changes, MINOR for additions, PATCH for clarifications)
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+All PRs must verify compliance with these principles. Complexity must be justified.
+
+**Version**: 1.0.0 | **Ratified**: 2025-12-31 | **Last Amended**: 2025-12-31
