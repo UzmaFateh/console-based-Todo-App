@@ -1,36 +1,19 @@
-# =====================
-# Virtual Environments
-# =====================
+# Virtual environments
 venv/
 .venv/
 
-# =====================
-# Python cache & builds
-# =====================
+# Python cache
 __pycache__/
 *.pyc
 *.pyo
-*.pyd
-*.egg-info/
-dist/
-build/
 
-# =====================
 # Test / coverage
-# =====================
 .pytest_cache/
 .coverage
 htmlcov/
 
-# =====================
-# OS / Editor files
-# =====================
+# OS / Editor junk
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
-
-# =====================
-# Logs
-# =====================
-*.log
